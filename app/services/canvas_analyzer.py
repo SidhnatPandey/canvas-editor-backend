@@ -171,6 +171,7 @@ class CanvasAnalyzer:
 
         return result
 
+    
     def _classify_text(
         self,
         text_entries: list[ElementEntry],
@@ -192,24 +193,48 @@ class CanvasAnalyzer:
         # First identify roles using explicit element names.
         remaining = []
 
-        for element, _ in text_entries:
-            name = element.name.lower().replace("_", " ").strip()
+        headline_names = {
+            "headline",
+            "heading",
+            "title",
+            "main heading",
+            "main title",
+        }
 
-            if any(word in name for word in self.HEADLINE_WORDS):
+        subheadline_names = {
+            "subtitle",
+            "subheadline",
+            "sub heading",
+            "sub title",
+            "sub heading text",
+        }
+
+        body_names = {
+            "body",
+            "paragraph",
+            "description",
+            "content",
+            "body text",
+        }
+
+        for element, _ in text_entries:
+            name = (element.name or "").lower().replace("_", " ").strip()
+
+            if name in headline_names:
                 results[element.id] = (
                     "headline",
                     0.98,
                     "Identified from the element name.",
                 )
 
-            elif any(word in name for word in self.SUBHEADLINE_WORDS):
+            elif name in subheadline_names:
                 results[element.id] = (
                     "subheadline",
                     0.95,
                     "Identified from the element name.",
                 )
 
-            elif any(word in name for word in self.BODY_WORDS):
+            elif name in body_names:
                 results[element.id] = (
                     "body",
                     0.95,
@@ -301,6 +326,7 @@ class CanvasAnalyzer:
                 )
 
         return results
+
 
     def _classify_images(
         self,

@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.api.health import router as health_router
+from app.api import suggestions
 
 
 app = FastAPI(
@@ -21,6 +22,11 @@ app.add_middleware(
 )
 
 app.include_router(health_router, prefix="/api/v1")
+app.include_router(
+    suggestions.router,
+    prefix="/api/v1",
+    tags=["Design Suggestions"],
+)
 
 
 @app.get("/")
