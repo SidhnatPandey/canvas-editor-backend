@@ -52,11 +52,10 @@ class RectangleElement(BaseElement):
 
 class CircleElement(BaseElement):
     type: Literal["circle"]
-
     fill: str
-    stroke: str
-    strokeWidth: float = Field(ge=0)
-    borderRadius: float = Field(ge=0)
+    stroke: str | None = None
+    strokeWidth: float = 0.0
+    borderRadius: float = 0.0
 
 
 class LineElement(BaseElement):
